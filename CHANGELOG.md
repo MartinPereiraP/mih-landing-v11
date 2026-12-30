@@ -15,7 +15,7 @@
 - Suite de pruebas automatizadas para verificación de SEO en `tests/Feature/SeoRoutesTest.php`.
 - Actualizaciones en interfaz de usuario y compilación de assets para producción con Vite.
 - Auto-creación dinámica de directorios críticos de `storage` y `bootstrap/cache` en `public/index.php`.
-- Endpoint de telemetría y diagnóstico seguro (`?diag=mih2026`) en `public/index.php` para validar el entorno en cPanel.
+- Endpoint de telemetría y diagnóstico en `public/index.php` para validar el entorno en cPanel (retirado después: ver Seguridad).
 - Componente explícito `Maintenance.vue` para la pantalla pública de mantenimiento en `/`.
 - Componente `Landing.vue` y ruta privada `/preview` para revisar y pulir la landing page oficial.
 - Prueba automatizada para la ruta `/preview` en `tests/Feature/SeoRoutesTest.php`.
@@ -48,6 +48,9 @@
 - Componentes redundantes `Welcome.vue` y `Welcome.original.vue` en favor de la nomenclatura explícita (`Maintenance.vue` y `Landing.vue`).
 - Desindexación de la carpeta de IA `.agents/` del seguimiento de Git e inclusión en `.gitignore` para mantener el repositorio limpio y neutral.
 - `public/img/operaciones.webp` (800 px), sin uso tras el reemplazo de las fotografías de servicios.
+
+### Seguridad
+- Eliminado el endpoint de diagnóstico de `public/index.php`: respondía sin autenticación la versión de PHP, el estado del `.env`, las últimas líneas de `laravel.log` y trazas de error, con una clave visible en este repositorio público. `tests/Feature/DiagnosticEndpointTest.php` lo comprueba por HTTP real, porque los tests HTTP de Laravel no pasan por `public/index.php`.
 
 ### Arreglado
 - Configuración de `index.php` en la raíz y reglas estrictas de `.htaccess` para prevenir redirecciones 301 invasivas de Apache (Hostinger) hacia `/public/`.
