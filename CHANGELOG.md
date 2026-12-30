@@ -51,6 +51,7 @@
 
 ### Seguridad
 - Eliminado el endpoint de diagnóstico de `public/index.php`: respondía sin autenticación la versión de PHP, el estado del `.env`, las últimas líneas de `laravel.log` y trazas de error, con una clave visible en este repositorio público. `tests/Feature/DiagnosticEndpointTest.php` lo comprueba por HTTP real, porque los tests HTTP de Laravel no pasan por `public/index.php`.
+- `config/app.php` ya no trae una `APP_KEY` por defecto: la que había era pública y permitía falsificar cookies y URL firmadas en un servidor sin clave propia. Desde ahora el `.env` de cada servidor debe definir su `APP_KEY`, distinta de la que estuvo en el repositorio; sin ella el sitio responde error 500. `phpunit.xml` define una clave ficticia para correr los tests sin `.env`.
 
 ### Arreglado
 - Configuración de `index.php` en la raíz y reglas estrictas de `.htaccess` para prevenir redirecciones 301 invasivas de Apache (Hostinger) hacia `/public/`.
